@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply h-full overflow-hidden bg-canvas text-ink antialiased;
+    font-family: theme('fontFamily.sans');
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply h-full overflow-hidden;
+  }
+
+  #root {
+    @apply h-full overflow-hidden;
+  }
+
+  ::selection {
+    background: #dceae3;
+  }
+
+  :focus-visible {
+    outline: 2px solid #4b7f6a;
+    outline-offset: 2px;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  summary {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-panel border border-hairline bg-card;
+  }
+
+  /* Sensor values, batch IDs and formulas only */
+  .num {
+    font-family: theme('fontFamily.mono');
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.015em;
+  }
+
+  /* Aligned figures that are not sensor readings: prices, totals, report rows */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .field {
+    @apply w-full rounded-control border border-hairline bg-card px-3 py-2 text-sm text-ink placeholder:text-muted-light focus:border-sage focus:outline-none focus:ring-2 focus:ring-sage/20 disabled:bg-well disabled:text-muted;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-[13px] font-medium text-ink;
+  }
+
+  .section-title {
+    @apply text-[15px] font-semibold tracking-[-0.01em] text-ink;
+  }
+}
+
+/* Motion: only used for state the user caused or the unit is doing right now */
+@keyframes ciq-spin {
+  0% { transform: scaleX(1); }
+  50% { transform: scaleX(-1); }
+  100% { transform: scaleX(1); }
+}
+
+@keyframes ciq-drop {
+  from { transform: translateY(0); opacity: 0.9; }
+  to { transform: translateY(26px); opacity: 0; }
+}
+
+@keyframes ciq-pop {
+  from { opacity: 0; transform: translateY(6px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes ciq-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ciq-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.ciq-paddle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ciq-spin 0.9s ease-in-out infinite;
+}
+
+.ciq-drop { animation: ciq-drop 0.9s linear infinite; }
+.ciq-pop { animation: ciq-pop 180ms ease-out; }
+.ciq-fade { animation: ciq-fade 160ms ease-out; }
+.ciq-live-dot { animation: ciq-pulse 2.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ciq-paddle,
+  .ciq-drop,
+  .ciq-pop,
+  .ciq-fade,
+  .ciq-live-dot {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

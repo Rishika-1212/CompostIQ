@@ -1,0 +1,16 @@
+node_modules/
+frontend/node_modules/
+frontend/dist/
+.vite/
+venv/
+backend/venv/
+__pycache__/
+*.pyc
+*.pyo
+*.db
+*.sqlite3
+.env
+.env.local
+.DS_Store
+Thumbs.db
+.vscode/
