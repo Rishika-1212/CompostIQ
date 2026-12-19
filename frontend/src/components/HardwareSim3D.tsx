@@ -1486,7 +1486,7 @@ const CSS = `
 .ciq3d-canvas canvas:active{cursor:grabbing}
 .ciq3d-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-size:13px;color:#64748B}
 .ciq3d-leaders,.ciq3d-tags{position:absolute;inset:0;pointer-events:none}
-.ciq3d-leaders{width:100%;height:100%;overflow:visible}
+.ciq3d-leaders{width:100%;height:100%;overflow:hidden}
 .ciq3d-leaders path{fill:none;stroke:#334155;stroke-width:1;stroke-opacity:.6}
 .ciq3d-leaders circle{fill:#fff;stroke:#0F172A;stroke-width:1.5}
 .ciq3d-tag{position:absolute;left:0;top:0;height:${TAG_H}px;box-sizing:border-box;padding:0 10px;display:flex;align-items:center;border-radius:7px;

@@ -431,7 +431,7 @@ export default function OverviewPage({
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1.06fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1.06fr)_minmax(0,1fr)]">
         <div className="flex min-w-0 flex-col gap-5">
           <section data-tour="overview-kpis" aria-label="Live sensor readings" className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-2 2xl:grid-cols-4">
             <SensorCard
@@ -585,7 +585,7 @@ export default function OverviewPage({
             </div>
           </section>
 
-          <section data-tour="overview-chart" className="panel p-5">
+          <section data-tour="overview-chart" className="panel overflow-hidden p-5">
             <PanelHeader
               title="Real-time telemetry"
               description={
@@ -618,7 +618,7 @@ export default function OverviewPage({
                 </div>
               }
             />
-            <div className="mt-4">
+            <div className="mt-4 overflow-hidden">
               <SlotBoundary label="Telemetry charts">
                 <TelemetryChartsD3
                   history={d3History}
@@ -631,7 +631,7 @@ export default function OverviewPage({
           </section>
         </div>
 
-        <div data-tour="overview-3d" className="min-w-0 xl:sticky xl:top-0 xl:self-start">
+        <div data-tour="overview-3d" className="min-w-0 overflow-hidden rounded-[16px] xl:sticky xl:top-0 xl:self-start">
           <SlotBoundary label="Digital twin">
             <Suspense fallback={<LoadingPanel label="Loading the digital twin" className="min-h-[560px]" />}>
               <HardwareSim3D state={simState} onCommand={handleSimCommand} height={640} />

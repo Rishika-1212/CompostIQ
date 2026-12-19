@@ -700,14 +700,14 @@ export default function TelemetryChartsD3({
 }
 
 const CSS = `
-.ciqd3{position:relative;box-sizing:border-box;padding:16px 18px 12px;border:1px solid #E5E7EB;border-radius:16px;background:#fff;color:${C.ink};
+.ciqd3{position:relative;overflow:hidden;max-width:100%;box-sizing:border-box;padding:16px 18px 12px;border:1px solid #E5E7EB;border-radius:16px;background:#fff;color:${C.ink};
   font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
 .ciqd3-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-bottom:14px}
 .ciqd3-head .ttl{font-size:14px;font-weight:600;letter-spacing:-.005em}
 .ciqd3-head .meta{font-size:12px;color:${C.muted}}
-.ciqd3 svg{display:block;overflow:visible}
+.ciqd3 svg{display:block;overflow:hidden;max-width:100%}
 .ciqd3-gauges{margin-bottom:20px}
-.ciqd3-plot{position:relative}
+.ciqd3-plot{position:relative;overflow:hidden}
 .ciqd3-plot svg:focus{outline:none}
 .ciqd3-plot svg:focus-visible{outline:2px solid ${C.moist};outline-offset:4px;border-radius:6px}
 .ciqd3-tip{position:absolute;left:0;top:0;min-width:176px;box-sizing:border-box;padding:8px 10px;border-radius:8px;background:#fff;border:1px solid #E5E7EB;
@@ -716,5 +716,5 @@ const CSS = `
 .ciqd3-tip .r{display:flex;align-items:center;gap:8px;line-height:20px}
 .ciqd3-tip .r i{flex:none;width:12px;height:3px;border-radius:2px}
 .ciqd3-tip .r b{margin-left:auto;padding-left:16px;font-weight:600}
-.ciqd3-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ciqd3-sr{position:absolute;top:0;left:0;width:1px;height:1px;margin:0;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;pointer-events:none}
 `;
