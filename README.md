@@ -23,7 +23,7 @@ CompostIQ turns segregated housing-society wet waste into verified, marketable c
 - **Rishika Lawankar**
 - **Aastha Singh**
 - **Riya Chheda**
-- **Arnav Kothavade**
+- **Jash Vora**
 
 ## Local Setup & Run
 
