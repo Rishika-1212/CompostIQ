@@ -288,7 +288,7 @@ function Sidebar({ role, onRole, page, onNavigate, unit, link }: {
 }) {
   const items = NAV.filter((n) => ROLES[role].pages.includes(n.id));
   return (
-    <aside className="flex w-full shrink-0 flex-col border-b border-[#E2E6DF] bg-white lg:h-full lg:w-64 lg:justify-between lg:overflow-y-auto lg:border-b-0 lg:border-r">
+    <aside className="relative z-30 flex w-full shrink-0 flex-col overflow-visible border-b border-[#E2E6DF] bg-white lg:h-full lg:w-64 lg:justify-between lg:border-b-0 lg:border-r">
       <div className="flex items-center justify-between gap-3 px-4 py-3 lg:block lg:px-5 lg:pb-5 lg:pt-6">
         <div className="flex items-center gap-2.5">
           <span className="grid h-8 w-8 place-items-center rounded-[9px] bg-ink text-[#9CC5B2]">
@@ -301,7 +301,7 @@ function Sidebar({ role, onRole, page, onNavigate, unit, link }: {
         </div>
       </div>
 
-      <nav aria-label="Main" className="overflow-x-auto px-3 pb-3 lg:flex-1 lg:overflow-visible lg:px-3 lg:pb-0">
+      <nav aria-label="Main" className="overflow-x-auto px-3 pb-3 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overflow-x-hidden lg:px-3 lg:pb-0">
         <ul className="flex gap-1 lg:flex-col">
           {items.map(({ id, label, icon: Icon }) => {
             const active = id === page;
@@ -316,7 +316,7 @@ function Sidebar({ role, onRole, page, onNavigate, unit, link }: {
                     active ? 'bg-sage-wash font-semibold text-ink' : 'text-muted hover:bg-canvas hover:text-ink',
                   )}
                 >
-                  {active && <span aria-hidden className="absolute -left-3 top-1.5 bottom-1.5 hidden w-[3px] rounded-r bg-sage lg:block" />}
+                  {active && <span aria-hidden className="absolute left-0 top-1.5 bottom-1.5 hidden w-[3px] rounded-r bg-sage lg:block" />}
                   <Icon size={17} className={active ? 'text-sage' : 'text-muted-light group-hover:text-muted'} />
                   {label}
                 </button>
@@ -387,7 +387,7 @@ function RoleSwitcher({ role, onChange }: { role: Role; onChange: (r: Role) => v
         <ChevronDown size={15} className={cx('ml-auto text-muted transition-transform', open && 'rotate-180')} />
       </button>
       {open && (
-        <div role="menu" aria-label="Switch role" className="ciq-pop absolute right-0 z-40 mt-2 w-[292px] rounded-panel border border-hairline bg-card p-1.5 shadow-menu lg:left-0 lg:right-auto">
+        <div role="menu" aria-label="Switch role" className="ciq-pop absolute right-0 z-50 mt-2 w-[260px] rounded-panel border border-hairline bg-card p-1.5 shadow-menu lg:left-0 lg:right-auto">
           {ROLE_ORDER.map((r, i) => {
             const cfg = ROLES[r];
             const selected = r === role;
