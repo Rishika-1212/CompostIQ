@@ -7,7 +7,7 @@ export default {
         // Warm alabaster canvas, white cards, hairline borders
         canvas: '#F6F7F4',
         card: '#FFFFFF',
-        hairline: '#E2E6DF',
+        hairline: '#DDE2DA',
         well: '#EFF2ED',
         // Deep forest ink: headings, primary buttons
         ink: { DEFAULT: '#1B332A', hover: '#24443A', soft: '#E7ECE9' },

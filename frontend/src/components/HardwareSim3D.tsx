@@ -924,9 +924,9 @@ function buildUnit(scene: THREE.Scene): Unit {
   const wt = 0.01;
   box(ebox, wt, eh, ed, M.anodized, -ew / 2, 0, 0); // back plate against bin
   box(ebox, ew, wt, ed, M.anodized, 0, -eh / 2, 0); // floor
-  box(ebox, ew, eh, wt, M.anodized, 0, 0, ed / 2); // front lip
-  box(ebox, ew, eh, wt, M.anodized, 0, 0, -ed / 2); // rear lip
-  box(ebox, wt, eh * 0.42, ed, M.anodized, ew / 2, -eh * 0.29, 0); // open-top low outer rim
+  box(ebox, ew, eh * 0.34, wt, M.anodized, 0, -eh * 0.33, ed / 2); // low front lip so ESP32 + relay stay clearly visible
+  box(ebox, ew, eh, wt, M.anodized, 0, 0, -ed / 2); // rear wall
+  box(ebox, wt, eh * 0.34, ed, M.anodized, ew / 2, -eh * 0.33, 0); // low open outer rim
 
   // ESP32 Dev Board
   box(ebox, 0.008, 0.11, 0.062, M.pcbBlack, -0.02, 0.03, 0.07);

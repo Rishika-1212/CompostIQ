@@ -291,8 +291,19 @@ function Sidebar({ role, onRole, page, onNavigate, unit, link }: {
     <aside className="relative z-30 flex w-full shrink-0 flex-col overflow-visible border-b border-[#E2E6DF] bg-white lg:h-full lg:w-64 lg:justify-between lg:border-b-0 lg:border-r">
       <div className="flex items-center justify-between gap-3 px-4 py-3 lg:block lg:px-5 lg:pb-5 lg:pt-6">
         <div className="flex items-center gap-2.5">
-          <span className="grid h-8 w-8 place-items-center rounded-[9px] bg-ink text-[#9CC5B2]">
-            <Leaf size={17} strokeWidth={2.2} />
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] bg-ink text-[#B8D8C8]" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              {/* Two-stage smart bin silhouette */}
+              <rect x="4" y="3.5" width="16" height="17" rx="2.5" stroke="currentColor" strokeWidth="1.75" />
+              <line x1="4" y1="13.5" x2="20" y2="13.5" stroke="currentColor" strokeWidth="1.5" />
+              {/* Circular arrow cycle inside upper reactor chamber */}
+              <path d="M9.2 8.7A3 3 0 0 1 14.3 6.8" stroke="#9CC5B2" strokeWidth="1.55" strokeLinecap="round" />
+              <path d="M14.8 8.7A3 3 0 0 1 9.7 10.6" stroke="#D47B2B" strokeWidth="1.55" strokeLinecap="round" />
+              <path d="M14.6 5.5L14.5 7.2L12.8 7" stroke="#9CC5B2" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M9.4 11.9L9.5 10.2L11.2 10.4" stroke="#D47B2B" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+              {/* Lower harvest drawer pull */}
+              <line x1="10" y1="17" x2="14" y2="17" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            </svg>
           </span>
           <span className="text-[17px] font-semibold tracking-[-0.02em] text-ink">CompostIQ</span>
         </div>
@@ -317,7 +328,7 @@ function Sidebar({ role, onRole, page, onNavigate, unit, link }: {
                   )}
                 >
                   {active && <span aria-hidden className="absolute left-0 top-1.5 bottom-1.5 hidden w-[3px] rounded-r bg-sage lg:block" />}
-                  <Icon size={17} className={active ? 'text-sage' : 'text-muted-light group-hover:text-muted'} />
+                  <Icon size={16} strokeWidth={1.65} className={active ? 'text-sage' : 'text-muted-light group-hover:text-muted'} />
                   {label}
                 </button>
               </li>

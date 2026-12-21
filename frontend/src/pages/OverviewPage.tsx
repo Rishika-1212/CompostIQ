@@ -80,7 +80,7 @@ function SensorCard({
         <span>{label}</span>
         <span className="text-muted-light">{icon}</span>
       </div>
-      <div className="mt-3 text-[28px] font-medium leading-none tracking-[-0.03em] text-ink">{value}</div>
+      <div className="mt-3 text-[28px] font-medium leading-none tracking-[-0.03em] text-ink tabular-nums">{value}</div>
       <div className="mt-3.5">
         <Chip tone={status.tone}>{status.text}</Chip>
       </div>
@@ -436,24 +436,24 @@ export default function OverviewPage({
           <section data-tour="overview-kpis" aria-label="Live sensor readings" className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-2 2xl:grid-cols-4">
             <SensorCard
               label="Temperature"
-              icon={<Thermometer size={16} />}
-              value={<span className="num">{unit.temperatureC.toFixed(1)}°C</span>}
+              icon={<Thermometer size={15} strokeWidth={1.65} />}
+              value={<span className="num tabular-nums">{unit.temperatureC.toFixed(1)}°C</span>}
               status={temp}
             />
             <SensorCard
               label="Moisture"
-              icon={<Droplets size={16} />}
-              value={<span className="num">{unit.moisturePct.toFixed(1)}%</span>}
+              icon={<Droplets size={15} strokeWidth={1.65} />}
+              value={<span className="num tabular-nums">{unit.moisturePct.toFixed(1)}%</span>}
               status={moist}
             />
             <SensorCard
               label="Waste weight"
-              icon={<Scale size={16} />}
-              value={<span className="num">{unit.weightKg.toFixed(1)} kg</span>}
+              icon={<Scale size={15} strokeWidth={1.65} />}
+              value={<span className="num tabular-nums">{unit.weightKg.toFixed(1)} kg</span>}
               status={{ tone: 'neutral', text: `${unit.weightDeltaKg >= 0 ? '+' : '−'}${Math.abs(unit.weightDeltaKg).toFixed(1)} kg since midnight` }}
               foot={`Bin ${fillPct}% full of ${unit.capacityKg} kg`}
             />
-            <SensorCard label="Stirrer" icon={<RotateCw size={16} />} value={stirrerValue} status={stirrerStatus} />
+            <SensorCard label="Stirrer" icon={<RotateCw size={15} strokeWidth={1.65} />} value={stirrerValue} status={stirrerStatus} />
           </section>
 
           <section data-tour="overview-controls" className="panel p-5">
