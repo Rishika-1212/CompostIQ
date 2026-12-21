@@ -23,19 +23,19 @@ const NAV: { id: PageId; label: string; icon: typeof Leaf }[] = [
 const PAGE_COPY: Record<PageId, { title: string; subtitle: string }> = {
   overview: {
     title: 'Tower B yard unit',
-    subtitle: 'EcoCycle Enclave CHS, Parel, Mumbai 400012. Live readings from unit CIQ-01.',
+    subtitle: 'Live readings · Unit CIQ-01 · EcoCycle Enclave CHS',
   },
   batches: {
     title: 'Batch lifecycle',
-    subtitle: 'A batch is released only after two gates: 72 hours at sanitizing heat, then a signed operator inspection.',
+    subtitle: 'Gates: 72 h ≥ 55 °C sanitization · Signed operator inspection',
   },
   marketplace: {
-    title: 'Passports and marketplace',
-    subtitle: 'Every released batch carries a passport that buyers can scan before they order.',
+    title: 'Passports & marketplace',
+    subtitle: 'Verified batch records · Internal reuse · B2B orders',
   },
   impact: {
-    title: 'Impact and compliance',
-    subtitle: 'How much of the society’s wet waste stays out of landfill, and what that earns back.',
+    title: 'Impact & compliance',
+    subtitle: 'Landfill diversion · SWM tax rebate · CSV export',
   },
 };
 
@@ -201,34 +201,34 @@ export default function App() {
   const copy = PAGE_COPY[activePage];
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-[#F6F7F4]">
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[70] focus:rounded-control focus:bg-ink focus:px-3 focus:py-2 focus:text-sm focus:text-white">
+    <div className="flex h-screen flex-col overflow-hidden bg-[#F4F4F2]">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[70] focus:rounded-[4px] focus:bg-[#1C2E26] focus:px-3 focus:py-2 focus:text-sm focus:text-white">
         Skip to content
       </a>
 
-      <div className="shrink-0 border-b border-hairline bg-sage-wash/70 px-4 py-1.5 text-center text-2xs font-medium text-sage-deep sm:text-xs">
-        <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-sage align-middle" aria-hidden />
-        DIGITAL TWIN MODE — Live 3D Hardware Preview (Ready for ESP32 MQTT Hardware Binding)
+      <div className="shrink-0 border-b border-[#DCDBD6] bg-[#ECEBE7] px-4 py-1 text-center text-[11px] font-medium tracking-[0.02em] text-[#5F6461]">
+        <span className="mr-1.5 inline-block h-[6px] w-[6px] rounded-full bg-[#2F6F4E] align-middle" aria-hidden />
+        Digital Twin Mode · ESP32 MQTT ready
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden lg:flex-row">
         <Sidebar role={role} onRole={changeRole} page={activePage} onNavigate={(p) => navigate(p)} unit={unit} link={link} />
 
         <div className="flex h-full min-h-0 flex-1 flex-col overflow-hidden">
-          <header className="shrink-0 border-b border-hairline/70 bg-[#F6F7F4] px-4 py-4 sm:px-6 lg:px-8">
-            <div className="mx-auto flex max-w-[1440px] flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+          <header className="shrink-0 border-b border-[#DCDBD6] bg-[#F4F4F2] px-4 py-3 sm:px-6 lg:px-7">
+            <div className="mx-auto flex max-w-[1440px] flex-col gap-2.5 xl:flex-row xl:items-center xl:justify-between">
               <div className="min-w-0">
-                <h1 className="text-[24px] font-semibold leading-tight tracking-[-0.02em] text-ink">{copy.title}</h1>
-                <p className="mt-1 max-w-[70ch] text-sm leading-5 text-muted">{copy.subtitle}</p>
+                <h1 className="text-[20px] font-semibold leading-tight tracking-[-0.02em] text-[#141916]">{copy.title}</h1>
+                <p className="mt-0.5 text-[12.5px] leading-5 text-[#5F6461]">{copy.subtitle}</p>
               </div>
               <div className="flex shrink-0 flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setTourOpen(true)}
-                  className="inline-flex h-9 items-center gap-2 rounded-full border border-sage/30 bg-card pl-1.5 pr-3.5 text-[13px] font-medium text-ink transition-colors hover:border-sage hover:bg-sage-wash"
+                  className="inline-flex h-8 items-center gap-2 rounded-[4px] border border-[#DCDBD6] bg-white pl-1.5 pr-3 text-[12.5px] font-medium text-[#141916] transition-colors hover:bg-[#F8F8F6]"
                 >
-                  <HerbieAvatar size={24} />
-                  <span>Guide Me (H.E.R.B.I.E.)</span>
+                  <HerbieAvatar size={20} />
+                  <span>Guide</span>
                 </button>
                 <LinkPill link={link} />
                 <PersonaPill role={role} />
@@ -236,7 +236,7 @@ export default function App() {
             </div>
           </header>
 
-          <main id="main" className="min-h-0 flex-1 overflow-y-auto px-4 pb-6 pt-5 sm:px-6 lg:px-8">
+          <main id="main" className="min-h-0 flex-1 overflow-y-auto px-4 pb-6 pt-4 sm:px-6 lg:px-7">
             <div className="mx-auto max-w-[1440px]">
               <SlotBoundary key={activePage} label={NAV.find((n) => n.id === activePage)?.label ?? 'Page'}>
                 {activePage === 'overview' && (
@@ -290,22 +290,15 @@ function Sidebar({ role, onRole, page, onNavigate, unit, link }: {
   return (
     <aside className="relative z-30 flex w-full shrink-0 flex-col overflow-visible border-b border-[#E2E6DF] bg-white lg:h-full lg:w-64 lg:justify-between lg:border-b-0 lg:border-r">
       <div className="flex items-center justify-between gap-3 px-4 py-3 lg:block lg:px-5 lg:pb-5 lg:pt-6">
-        <div className="flex items-center gap-2.5">
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] bg-ink text-[#B8D8C8]" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              {/* Two-stage smart bin silhouette */}
-              <rect x="4" y="3.5" width="16" height="17" rx="2.5" stroke="currentColor" strokeWidth="1.75" />
-              <line x1="4" y1="13.5" x2="20" y2="13.5" stroke="currentColor" strokeWidth="1.5" />
-              {/* Circular arrow cycle inside upper reactor chamber */}
-              <path d="M9.2 8.7A3 3 0 0 1 14.3 6.8" stroke="#9CC5B2" strokeWidth="1.55" strokeLinecap="round" />
-              <path d="M14.8 8.7A3 3 0 0 1 9.7 10.6" stroke="#D47B2B" strokeWidth="1.55" strokeLinecap="round" />
-              <path d="M14.6 5.5L14.5 7.2L12.8 7" stroke="#9CC5B2" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M9.4 11.9L9.5 10.2L11.2 10.4" stroke="#D47B2B" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-              {/* Lower harvest drawer pull */}
-              <line x1="10" y1="17" x2="14" y2="17" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-            </svg>
-          </span>
-          <span className="text-[17px] font-semibold tracking-[-0.02em] text-ink">CompostIQ</span>
+        <div className="flex items-center gap-2">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" className="shrink-0 text-[#1C2E26]">
+            <rect x="3.5" y="3" width="17" height="18" rx="2" stroke="currentColor" strokeWidth="1.9" />
+            <line x1="3.5" y1="13.5" x2="20.5" y2="13.5" stroke="currentColor" strokeWidth="1.6" />
+            <path d="M9 8.6A3 3 0 0 1 14.3 6.8" stroke="#2F6F4E" strokeWidth="1.75" strokeLinecap="round" />
+            <path d="M15 8.6A3 3 0 0 1 9.7 10.4" stroke="#C25E1A" strokeWidth="1.75" strokeLinecap="round" />
+            <line x1="9.5" y1="17.2" x2="14.5" y2="17.2" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+          </svg>
+          <span className="text-[16px] font-semibold tracking-tight text-[#141916]">CompostIQ</span>
         </div>
         <div className="lg:mt-6">
           <RoleSwitcher role={role} onChange={onRole} />
@@ -449,11 +442,11 @@ function LinkPill({ link }: { link: LinkStatus }) {
     <span
       title={link.mode === 'simulated' ? `Start the backend at ${link.apiBase} to stream from the ESP32. Retrying in the background.` : link.apiBase}
       className={cx(
-        'inline-flex h-9 items-center gap-2 rounded-full border px-3.5 text-[13px] font-medium',
-        tone === 'good' ? 'border-sage/25 bg-sage-wash text-sage-deep' : 'border-hairline bg-card text-muted',
+        'inline-flex h-8 items-center gap-2 rounded-[4px] border px-2.5 text-[12px] font-medium',
+        tone === 'good' ? 'border-[#DCDBD6] bg-white text-[#2F6F4E]' : 'border-[#DCDBD6] bg-white text-[#5F6461]',
       )}
     >
-      <span aria-hidden className={cx('h-2 w-2 rounded-full', tone === 'good' ? 'ciq-live-dot bg-sage' : link.mode === 'simulated' ? 'bg-terracotta' : 'bg-muted-light')} />
+      <span aria-hidden className={cx('h-[6px] w-[6px] rounded-full', tone === 'good' ? 'bg-[#2F6F4E]' : link.mode === 'simulated' ? 'bg-[#C25E1A]' : 'bg-[#909693]')} />
       {text}
     </span>
   );
@@ -462,12 +455,9 @@ function LinkPill({ link }: { link: LinkStatus }) {
 function PersonaPill({ role }: { role: Role }) {
   const cfg = ROLES[role];
   return (
-    <span className="inline-flex h-9 items-center gap-2 rounded-full border border-hairline bg-card pl-1 pr-3.5 text-[13px]">
-      <span aria-hidden className="grid h-7 w-7 place-items-center rounded-full bg-ink-soft text-2xs font-semibold text-ink">
-        {cfg.initials}
-      </span>
-      <span className="font-medium text-ink">{cfg.persona}</span>
-      <span className="hidden text-muted sm:inline">({cfg.label})</span>
+    <span className="inline-flex h-8 items-center gap-2 rounded-[4px] border border-[#DCDBD6] bg-white px-2.5 text-[12px]">
+      <span className="font-medium text-[#141916]">{cfg.persona}</span>
+      <span className="hidden text-[#666B68] sm:inline">· {cfg.label}</span>
     </span>
   );
 }

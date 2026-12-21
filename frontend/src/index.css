@@ -4,7 +4,7 @@
 
 @layer base {
   html {
-    @apply h-full overflow-hidden bg-canvas text-ink antialiased;
+    @apply h-full overflow-hidden bg-[#F4F4F2] text-[#141916] antialiased;
     font-family: theme('fontFamily.sans');
     text-rendering: optimizeLegibility;
   }
@@ -37,7 +37,7 @@
 
 @layer components {
   .panel {
-    @apply rounded-panel border border-hairline bg-card;
+    @apply rounded-[6px] border border-[#DCDBD6] bg-white;
   }
 
   /* Sensor values, batch IDs and formulas only */
@@ -61,7 +61,7 @@
   }
 
   .section-title {
-    @apply text-[15px] font-semibold tracking-[-0.01em] text-ink;
+    @apply text-[13.5px] font-semibold tracking-[-0.01em] text-[#141916];
   }
 }
 

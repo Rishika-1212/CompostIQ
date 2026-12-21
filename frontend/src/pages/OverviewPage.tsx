@@ -75,16 +75,16 @@ function SensorCard({
   foot?: ReactNode;
 }) {
   return (
-    <div className="panel flex flex-col p-4">
-      <div className="flex items-center justify-between text-[13px] text-muted">
+    <div className="panel flex flex-col p-3.5">
+      <div className="flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.06em] text-[#666B68]">
         <span>{label}</span>
-        <span className="text-muted-light">{icon}</span>
+        <span className="text-[#8B908D]">{icon}</span>
       </div>
-      <div className="mt-3 text-[28px] font-medium leading-none tracking-[-0.03em] text-ink tabular-nums">{value}</div>
-      <div className="mt-3.5">
+      <div className="mt-2 text-[26px] font-semibold leading-none tracking-tight text-[#141916] tabular-nums">{value}</div>
+      <div className="mt-2.5">
         <Chip tone={status.tone}>{status.text}</Chip>
       </div>
-      {foot && <p className="mt-2 text-2xs text-muted">{foot}</p>}
+      {foot && <p className="mt-1.5 text-[11px] text-[#666B68]">{foot}</p>}
     </div>
   );
 }
@@ -122,16 +122,16 @@ function ControlButton({
       title={reason}
       aria-busy={busy}
       className={cx(
-        'flex min-h-[78px] flex-col items-start justify-between rounded-control border px-3.5 py-3 text-left transition-colors',
+        'flex min-h-[68px] flex-col items-start justify-between rounded-[4px] border px-3 py-2.5 text-left transition-colors',
         previewing
-          ? 'border-[#0284C7] bg-[#F0F9FF] text-[#0C4A6E] ring-1 ring-[#0284C7]/30'
+          ? 'border-[#1C2E26] bg-[#ECEBE7] text-[#141916]'
           : warn
-            ? 'border-[#F59E0B] bg-[#FEF3C7] text-[#78350F] hover:bg-[#FDE68A]'
+            ? 'border-[#C25E1A] bg-[#FCF5F0] text-[#9A4812] hover:bg-[#F9ECE3]'
             : active
-              ? 'border-sage bg-sage-wash text-sage-deep'
+              ? 'border-[#2F6F4E] bg-[#F3F7F4] text-[#24583D]'
               : primary
-                ? 'border-ink bg-ink text-white hover:bg-ink-hover disabled:border-ink/30 disabled:bg-ink/40'
-                : 'border-hairline bg-card text-ink hover:border-[#CBD3CC] hover:bg-canvas disabled:bg-canvas disabled:text-muted-light',
+                ? 'border-[#1C2E26] bg-[#1C2E26] text-white hover:bg-[#263D33] disabled:border-[#1C2E26]/30 disabled:bg-[#1C2E26]/40'
+                : 'border-[#DCDBD6] bg-white text-[#141916] hover:bg-[#F4F4F2] disabled:bg-[#F4F4F2] disabled:text-[#8B908D]',
       )}
     >
       <span className="flex items-center gap-2 text-[13px] font-semibold leading-snug">
@@ -349,7 +349,7 @@ export default function OverviewPage({
       {effectiveLidOpen && (
         <div
           role="alert"
-          className="ciq-pop flex flex-wrap items-center justify-between gap-3 rounded-panel border border-[#F59E0B] bg-[#FEF3C7] px-4 py-3 text-[#78350F] shadow-sm"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-[6px] border border-[#C25E1A] bg-[#FCF5F0] px-3.5 py-2.5 text-[#9A4812]"
         >
           <div className="flex items-start gap-3">
             <AlertTriangle size={20} className="mt-0.5 shrink-0 text-[#B45309]" />
@@ -379,7 +379,7 @@ export default function OverviewPage({
       {!effectiveLidOpen && unit.fault && (
         <div
           role="alert"
-          className="ciq-pop flex flex-wrap items-center justify-between gap-3 rounded-panel border border-[#F59E0B] bg-[#FEF3C7] px-4 py-3 text-[#78350F] shadow-sm"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-[6px] border border-[#C25E1A] bg-[#FCF5F0] px-3.5 py-2.5 text-[#9A4812]"
         >
           <div className="flex items-start gap-3">
             <AlertTriangle size={20} className="mt-0.5 shrink-0 text-[#B45309]" />
@@ -456,15 +456,15 @@ export default function OverviewPage({
             <SensorCard label="Stirrer" icon={<RotateCw size={15} strokeWidth={1.65} />} value={stirrerValue} status={stirrerStatus} />
           </section>
 
-          <section data-tour="overview-controls" className="panel p-5">
+          <section data-tour="overview-controls" className="panel p-4">
             <PanelHeader
               title="Unit controls"
               description={
                 controlMode === 'preview'
-                  ? 'Preview actions on the 3D Digital Twin before sending them to the backend / ESP32.'
+                  ? '3D twin preview · No backend write'
                   : link.mode === 'live'
-                    ? `Commands hit POST /api/unit/command, persist to SQLite, and broadcast over /ws/telemetry for ${unit.unitId}.`
-                    : 'Commands run on the local simulator until the backend is back.'
+                    ? `Live · Unit ${unit.unitId}`
+                    : 'Local simulator'
               }
               action={
                 <div className="inline-flex rounded-full border border-hairline bg-canvas p-0.5 text-2xs font-medium" role="group" aria-label="Command execution mode">
@@ -585,13 +585,13 @@ export default function OverviewPage({
             </div>
           </section>
 
-          <section data-tour="overview-chart" className="panel overflow-hidden p-5">
+          <section data-tour="overview-chart" className="panel overflow-hidden p-4">
             <PanelHeader
-              title="Real-time telemetry"
+              title="Telemetry trend"
               description={
                 chartWindow === 'live'
-                  ? 'Live WebSocket stream — every command updates gauges and curves immediately.'
-                  : 'Stored SQLite sensor history from the last 24 hours.'
+                  ? 'Live stream · 55 °C sanitization & 45–55% band'
+                  : 'SQLite history · Last 24 h'
               }
               action={
                 <div className="inline-flex rounded-full border border-hairline bg-canvas p-0.5 text-2xs font-medium">
@@ -631,7 +631,7 @@ export default function OverviewPage({
           </section>
         </div>
 
-        <div data-tour="overview-3d" className="min-w-0 overflow-hidden rounded-[16px] xl:sticky xl:top-0 xl:self-start">
+        <div data-tour="overview-3d" className="min-w-0 overflow-hidden rounded-[6px] xl:sticky xl:top-0 xl:self-start">
           <SlotBoundary label="Digital twin">
             <Suspense fallback={<LoadingPanel label="Loading the digital twin" className="min-h-[560px]" />}>
               <HardwareSim3D state={simState} onCommand={handleSimCommand} height={640} />

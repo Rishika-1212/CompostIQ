@@ -10,21 +10,21 @@ export function cx(...parts: (string | false | null | undefined)[]): string {
 // ── Chip ─────────────────────────────────────────────────────
 
 const chipTone: Record<Tone, string> = {
-  good: 'bg-sage-tint text-sage-deep',
-  warn: 'bg-terracotta-tint text-terracotta-deep',
-  neutral: 'bg-well text-muted',
+  good: 'text-[#2F6F4E]',
+  warn: 'text-[#C25E1A]',
+  neutral: 'text-[#5F6461]',
 };
 
 const dotTone: Record<Tone, string> = {
-  good: 'bg-sage',
-  warn: 'bg-terracotta',
-  neutral: 'bg-muted-light',
+  good: 'bg-[#2F6F4E]',
+  warn: 'bg-[#C25E1A]',
+  neutral: 'bg-[#909693]',
 };
 
 export function Chip({ tone = 'neutral', children, dot = true, className }: { tone?: Tone; children: ReactNode; dot?: boolean; className?: string }) {
   return (
-    <span className={cx('inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-2xs font-medium', chipTone[tone], className)}>
-      {dot && <span aria-hidden className={cx('h-1.5 w-1.5 shrink-0 rounded-full', dotTone[tone])} />}
+    <span className={cx('inline-flex items-center gap-1.5 text-[11.5px] font-medium leading-none', chipTone[tone], className)}>
+      {dot && <span aria-hidden className={cx('h-[6px] w-[6px] shrink-0 rounded-full', dotTone[tone])} />}
       {children}
     </span>
   );
@@ -52,8 +52,8 @@ export function Button({ variant = 'secondary', size = 'md', icon, className, ch
     <button
       type={type}
       className={cx(
-        'inline-flex items-center justify-center gap-2 rounded-control font-medium transition-colors',
-        size === 'sm' ? 'h-8 px-3 text-[13px]' : 'h-10 px-4 text-sm',
+        'inline-flex items-center justify-center gap-2 rounded-[4px] font-medium transition-colors',
+        size === 'sm' ? 'h-8 px-3 text-[12.5px]' : 'h-9 px-3.5 text-[13px]',
         buttonVariant[variant],
         className,
       )}
