@@ -29,10 +29,21 @@ import type {
   UnitState,
 } from './types';
 
-export const API_BASE: string =
-  ((import.meta.env.VITE_API_URL as string | undefined) ?? 'http://localhost:8000').replace(/\/$/, '');
+const rawApiUrl = (import.meta.env.VITE_API_URL as string | undefined)?.trim();
 
-export const WS_URL: string = `${API_BASE.replace(/^http/, 'ws')}/ws/telemetry`;
+export const API_BASE: string = (rawApiUrl || 'http://localhost:8000').replace(/\/+$/, '');
+
+function toWebSocketUrl(httpUrl: string): string {
+  if (/^https:\/\//i.test(httpUrl)) {
+    return httpUrl.replace(/^https:\/\//i, 'wss://');
+  }
+  if (/^http:\/\//i.test(httpUrl)) {
+    return httpUrl.replace(/^http:\/\//i, 'ws://');
+  }
+  return httpUrl;
+}
+
+export const WS_URL: string = `${toWebSocketUrl(API_BASE)}/ws/telemetry`;
 
 /** Every route the frontend calls. Change paths here if the backend differs. */
 export const ENDPOINTS = {
